@@ -289,3 +289,20 @@ li {
     font-size: 16px;
 }
 
+/* Correção para o layout não quebrar no celular */
+@media (max-width: 480px) {
+    .bill-inputs {
+        display: flex;
+        flex-direction: column; /* Coloca um campo embaixo do outro */
+        gap: 10px;
+    }
+
+    .bill-inputs input[type="text"],
+    .bill-inputs input[type="number"] {
+        width: 100%; /* Força os campos a usarem a largura total da tela */
+    }
+
+    .bill-inputs button {
+        padding: 12px; /* Deixa o botão de mais (+) maior e mais fácil de tocar */
+    }
+}
