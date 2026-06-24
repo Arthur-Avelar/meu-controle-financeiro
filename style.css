@@ -288,3 +288,11 @@ li {
     color: #e74c3c; /* Vermelho para indicar que é um valor a ser pago */
     font-size: 16px;
 }
+
+@media (max-width: 600px) {
+    /* Faz os inputs ficarem um embaixo do outro no celular */
+    .input-group, form {
+        display: flex;
+        flex-direction: column;
+    }
+}
