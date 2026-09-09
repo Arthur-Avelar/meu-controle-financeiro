@@ -1,106 +1,214 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu Controle Financeiro</title>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minhas Finanças</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="finance-app">
-        <h2>Meu Controle Financeiro 📊</h2>
+  <div class="app-container">
 
-        <div class="dashboard">
-            <div class="balance-card total">
-                <p>Saldo Geral</p>
-                <h1 id="total-balance">R$ 0,00</h1>
-            </div>
+    <header>
+      <div class="card-destaque">
+        <h2>QUANTO POSSO GASTAR</h2>
+        <p id="quanto-posso-gastar">R$ 0,00</p>
+      </div>
+    </header>
+
+    <!-- NAVEGAÇÃO DE ABAS COM EMOJIS -->
+    <nav class="tabs-nav">
+      <button id="btn-resumo" class="tab-btn active">📊 Resumo</button>
+      <button id="btn-extrato" class="tab-btn">📜 Extrato</button>
+      <button id="btn-novo" class="tab-btn">➕ Novo</button>
+      <button id="btn-cartao" class="tab-btn">💳 Cartão</button>
+      <button id="btn-fixas" class="tab-btn">📌 Fixas</button>
+      <button id="btn-futuros" class="tab-btn">🔮 Futuros</button>
+      <button id="btn-separados" class="tab-btn">🏷️ Separados</button>
+      <button id="btn-calculadora" class="tab-btn">🧮 Calculadora</button>
+    </nav>
+
+    <main class="conteudo-principal">
+
+      <!-- ABA RESUMO -->
+      <section id="aba-resumo" class="aba-conteudo active">
+        <div class="cards-grid">
+          <div class="card">
+            <h3>Saldo em Conta</h3>
+            <p id="saldo-total" class="valor-saldo">R$ 0,00</p>
+          </div>
+          <div class="card">
+            <h3>Entradas Futuras</h3>
+            <p id="total-futuros-card" class="valor-receita">R$ 0,00</p>
+          </div>
+          <div class="card receita">
+            <h3>Entradas</h3>
+            <p id="total-entradas" class="valor-receita">R$ 0,00</p>
+          </div>
+          <div class="card despesa">
+            <h3>Saídas (Conta)</h3>
+            <p id="total-saidas" class="valor-despesa">R$ 0,00</p>
+          </div>
+          <div class="card alerta">
+            <h3>Reservado</h3>
+            <p id="total-separado" class="valor-alerta">R$ 0,00</p>
+          </div>
         </div>
 
-        <div class="chart-container">
-            <canvas id="finance-chart"></canvas>
-        </div>
+        <h3 style="margin-top: 25px; margin-bottom: 10px;">Gastos por Categoria</h3>
+        <div id="lista-categorias-resumo" class="lista-items"></div>
+      </section>
 
-        <h3>Resumo por Grupos</h3>
-        <div class="categories-summary">
-            <div class="category-box">💼 Ganhos Totais: <span id="total-trabalho" class="txt-green">R$ 0,00</span></div>
-            <div class="category-box">⛽ Transporte / Carro: <span id="total-carro" class="txt-red">R$ 0,00</span></div>
-            <div class="category-box">🛒 Alimentação / Mercado: <span id="total-alimentacao" class="txt-red">R$ 0,00</span></div>
-            <div class="category-box">🏠 Moradia / Contas Fixas: <span id="total-moradia" class="txt-red">R$ 0,00</span></div>
-            <div class="category-box">🎲 Despesas Pessoais / Outros: <span id="total-outros" class="txt-red">R$ 0,00</span></div>
-        </div>
+      <!-- ABA EXTRATO -->
+      <section id="aba-extrato" class="aba-conteudo">
+        <h2>Extrato de Lançamentos</h2>
+        <div id="lista-extrato" class="lista-items"></div>
+      </section>
 
-        <h3>📌 Contas Fixas a Pagar</h3>
-        <div class="fixed-bills-container">
-            <div class="bill-inputs">
-                <input type="text" id="bill-desc" placeholder="Nome da conta (Ex: Internet, Aluguel)">
-                <input type="number" id="bill-value" placeholder="Valor R$">
-                <button id="add-bill-btn">➕</button>
-            </div>
-            <ul id="fixed-bills-list"></ul>
-            
-            <div class="bill-total-pending">
-                <span>Total Pendente:</span>
-                <strong id="total-bill-pending">R$ 0,00</strong>
-            </div>
-        </div>
+      <!-- ABA NOVO LANÇAMENTO -->
+      <section id="aba-novo" class="aba-conteudo">
+        <form id="form-lancamento">
+          <input type="hidden" id="edit-lancamento-id">
+          <h2 id="titulo-form-lancamento">Novo Lançamento</h2>
 
-        <h3>Cadastrar Nova Movimentação</h3>
-        <div class="form-container">
-            <input type="text" id="desc-input" placeholder="Descrição (Ex: Combustível, janta...)">
-            <input type="number" id="value-input" placeholder="Valor R$">
-            
-            <input type="date" id="date-input">
-            
-            <select id="category-input">
-                <option value="Trabalho">💼 Ganho / Trabalho</option>
-                <option value="Sorteio">💰 Sorteio / Lotofácil</option>
+          <input type="text" id="desc" placeholder="Descrição (ex: Mercado, Uber)">
+          <input type="number" id="valor" step="0.01" placeholder="Valor (R$)" required>
 
-                <option value="Supermercado">🛒 Supermercado</option>
-                <option value="Alimentação">🥗 Alimentação</option>
-                <option value="Lanche">🍩 Lanche / Delivery</option>
-                <option value="Carne">🥩 Carne</option>
-                <option value="Limpeza">🧼 Limpeza</option>
-                <option value="Barbearia">💈 Barbearia</option>
-
-                <option value="Contas">📑 Contas (Água, Luz...)</option>
-                <option value="Gás">🔥 Gás</option>
-                <option value="Moradia">🏠 Moradia</option>
-                <option value="Assinatura">🧾 Assinatura (Netflix, apps)</option>
-
-                <option value="Gasolina">⛽ Gasolina</option>
-                <option value="Uber">🚗 Uber</option>
-                <option value="Ônibus">🚌 Ônibus</option>
-                <option value="Estacionamento">🛞 Estacionamento</option>
-
-                <option value="Saúde e bem-estar">🩺 Saúde e bem-estar</option>
-                <option value="Lazer">🎪 Lazer</option>
-                <option value="Presente">🎁 Presente</option>
-                <option value="Cartão">💳 Cartão de Crédito</option>
-                <option value="Mayara">👩 Mayara</option>
-
-                <option value="Dízimo">⛪ Dízimo</option>
-                <option value="Investimento">📈 Investimento</option>
-                <option value="Empréstimo">🏦 Empréstimo</option>
-                <option value="Outros">🎲 Outros Gastos</option>
+          <div class="form-row">
+            <select id="tipo" required>
+              <option value="despesa">Despesa</option>
+              <option value="receita">Receita</option>
             </select>
 
-            <div class="button-group">
-                <button id="income-btn" class="btn-green">Adicionar Ganho</button>
-                <button id="expense-btn" class="btn-red">Adicionar Gasto</button>
-            </div>
-        </div>
+            <select id="categoria-select" required></select>
+          </div>
 
-        <div class="filter-container">
-            <h3>Minhas Movimentações</h3>
-            <input type="month" id="month-filter">
-        </div>
+          <label style="display: block; margin-top: 10px; margin-bottom: 5px; color: #ccc; font-size: 14px;">Forma de Pagamento:</label>
+          <select id="pagamento-select" style="width: 100%; padding: 10px; margin-bottom: 15px; border-radius: 6px; border: 1px solid #444; background-color: #222; color: #fff;">
+            <option value="conta">Conta Principal / Pix / Dinheiro</option>
+          </select>
+
+          <input type="date" id="data">
+
+          <button type="submit" id="btn-salvar-lancamento" class="btn-primary">Salvar Lançamento</button>
+          <button type="button" id="btn-cancelar-edicao" class="btn-excluir" style="display: none;">Cancelar</button>
+        </form>
+
+        <hr style="margin: 25px 0; border: none; border-top: 1px solid #333;">
+
+        <h3>Gerenciar Categorias</h3>
+        <form id="form-categoria" style="margin-top: 10px;">
+          <div class="form-row">
+            <input type="text" id="categoria-nome" placeholder="Nome da Categoria" required>
+            <button type="submit" class="btn-primary">Criar Categoria</button>
+          </div>
+        </form>
+        <div id="lista-categorias-gerenciador" class="lista-items"></div>
+      </section>
+
+      <!-- ABA CARTÃO DE CRÉDITO -->
+      <section id="aba-cartao" class="aba-conteudo">
+        <h2>Cartões de Crédito</h2>
+
+        <form id="form-cartao" style="margin-bottom: 20px;">
+          <div class="form-row">
+            <input type="text" id="cartao-nome" placeholder="Nome (Ex: Nubank, Inter)" required>
+            <input type="number" id="cartao-limite" step="0.01" placeholder="Limite Total (R$)" required>
+            <input type="number" id="cartao-fechamento" min="1" max="31" placeholder="Dia Fechamento" required>
+            <input type="number" id="cartao-vencimento" min="1" max="31" placeholder="Dia Vencimento" required>
+            <button type="submit" class="btn-primary">Cadastrar Cartão</button>
+          </div>
+        </form>
+
+        <div id="lista-cartoes" class="lista-items"></div>
+      </section>
+
+      <!-- ABA CONTAS FIXAS -->
+      <section id="aba-fixas" class="aba-conteudo">
+        <h2>Contas Fixas</h2>
         
-        <ul id="transaction-list"></ul>
-    </div>
+        <div class="cards-grid" style="margin-bottom: 15px;">
+          <div class="card">
+            <h3>Total Fixas</h3>
+            <p id="total-fixas-valor">R$ 0,00</p>
+            <small id="total-fixas-qtd">0 contas</small>
+          </div>
+          <div class="card despesa">
+            <h3>Pendentes</h3>
+            <p id="total-fixas-pendente" class="valor-despesa">R$ 0,00</p>
+            <small id="qtd-fixas-pendente">0 pendentes</small>
+          </div>
+          <div class="card receita">
+            <h3>Pagas</h3>
+            <p id="total-fixas-pago" class="valor-receita">R$ 0,00</p>
+            <small id="qtd-fixas-pago">0 pagas</small>
+          </div>
+        </div>
 
-    <script src="script.js"></script>
+        <form id="form-fixa">
+          <input type="text" id="fixa-nome" placeholder="Nome da conta (Ex: Aluguel, Luz)" required>
+          <input type="number" id="fixa-valor" step="0.01" placeholder="Valor (R$)" required>
+          <input type="number" id="fixa-vencimento" min="1" max="31" placeholder="Dia do vencimento" required>
+          <button type="submit" class="btn-primary">Adicionar Conta Fixa</button>
+        </form>
+
+        <div id="lista-fixas" class="lista-items"></div>
+      </section>
+
+      <!-- ABA FUTUROS -->
+      <section id="aba-futuros" class="aba-conteudo">
+        <h2>Entradas Futuras</h2>
+        <form id="form-futuro">
+          <input type="text" id="futuro-desc" placeholder="Descrição (Ex: Salário, Freelance)" required>
+          <input type="number" id="futuro-valor" step="0.01" placeholder="Valor (R$)" required>
+          <input type="date" id="futuro-data" required>
+          <button type="submit" class="btn-primary">Agendar Entrada</button>
+        </form>
+        <div id="lista-futuros" class="lista-items"></div>
+      </section>
+
+      <!-- ABA SEPARADOS -->
+      <section id="aba-separados" class="aba-conteudo">
+        <h2>Valores Reservados</h2>
+        <form id="form-separado">
+          <input type="text" id="separado-nome" placeholder="Objetivo (Ex: Reserva, Viagem)" required>
+          <input type="number" id="separado-valor" step="0.01" placeholder="Valor (R$)" required>
+          <button type="submit" class="btn-primary">Reservar Valor</button>
+        </form>
+        <div id="lista-separados" class="lista-items"></div>
+      </section>
+
+      <!-- ABA CALCULADORA -->
+      <section id="aba-calculadora" class="aba-conteudo">
+        <div class="calculadora-container">
+          <input type="text" id="calc-display" value="0" readonly>
+          <div class="calc-botoes">
+            <button id="calc-c">C</button>
+            <button id="calc-back">⌫</button>
+            <button class="calc-num" data-val="/">/</button>
+            <button class="calc-num" data-val="*">*</button>
+            <button class="calc-num" data-val="7">7</button>
+            <button class="calc-num" data-val="8">8</button>
+            <button class="calc-num" data-val="9">9</button>
+            <button class="calc-num" data-val="-">-</button>
+            <button class="calc-num" data-val="4">4</button>
+            <button class="calc-num" data-val="5">5</button>
+            <button class="calc-num" data-val="6">6</button>
+            <button class="calc-num" data-val="+">+</button>
+            <button class="calc-num" data-val="1">1</button>
+            <button class="calc-num" data-val="2">2</button>
+            <button class="calc-num" data-val="3">3</button>
+            <button id="calc-eq">=</button>
+            <button class="calc-num" data-val="0">0</button>
+            <button class="calc-num" data-val=".">.</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script type="module" src="script.js"></script>
 </body>
 </html>
